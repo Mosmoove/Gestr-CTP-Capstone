@@ -18,6 +18,11 @@ convention and MediaPipe image-space coordinates. The model learns the
 group the results.
 
 The saved model scored **144/171 (84.21%)** on `data/gestures_test.csv`.
+**Balanced accuracy was 83.60%** (mean recall across gestures), and
+**macro F1 was 84.07%** (mean F1 across gestures). A baseline that always
+predicts `point_right`, one of the two most frequent training gestures,
+scored **27/171 (15.79%)**. The baseline breaks training-count ties in
+alphabetical order.
 
 | Gesture | Correct / tested |
 | --- | ---: |
@@ -32,8 +37,13 @@ The saved model scored **144/171 (84.21%)** on `data/gestures_test.csv`.
 
 The most frequent mix-ups were fist predicted as pinch (5) and point left
 predicted as point right (3). The evaluator prints the full confusion matrix,
-with actual gestures as rows and predicted gestures as columns, and the
-counts for each participant and session.
+with actual gestures as rows and predicted gestures as columns. It reports
+counts and accuracy percentages for each gesture and participant/session.
+Each mix-up percentage uses the total test count for the actual gesture.
+The per-gesture table shows training and test counts, recall (the share of
+actual examples correctly labeled), precision (the share of predictions
+of that gesture that were correct), and F1 (the harmonic mean of precision
+and recall).
 
 Both splits contain samples from the same four contributors and recording
 sessions. The score applies to held-out samples from those sessions.
