@@ -11,7 +11,8 @@ from mediapipe.tasks.python import vision
 project_folder = Path(__file__).parent
 # The shared MediaPipe asset is still used by the new collector at the repo root.
 model_path = project_folder.parents[1] / "hand_landmarker.task"
-model = load(project_folder / "gesture_model.joblib")
+model = load(project_folder.parent / "gesture_model.joblib")
+#load the model from the parent folder
 csv_path = project_folder / "gestures.csv"
 
 options = vision.HandLandmarkerOptions(
